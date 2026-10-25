@@ -442,8 +442,9 @@ export class App {
     let themed = null;
     // The header and footer buttons switch theme as the wipe passes.
     gsap.delayedCall(0.8, () => loading.then(({ scene }) => scene.applyTheme(), () => {}));
+    let wipeTl;
     const wiped = new Promise((resolve) => {
-      gsap.timeline({ defaults: { duration: 2, ease: "power4.inOut" }, onComplete: resolve })
+      wipeTl = gsap.timeline({ defaults: { duration: 2, ease: "power4.inOut" }, onComplete: resolve })
         .to(wipe.u_progress, { value: 1, duration: 1.7 }, 0)
         .to(filters ?? {}, filters ? { x: "-100%", autoAlpha: 0 } : {}, 0);
     });
@@ -468,6 +469,7 @@ export class App {
     } catch (error) {
       // The page couldn't be loaded: uncover the page we were on.
       if (this.current === from) {
+        wipeTl.kill(); // otherwise it keeps pushing the filters off screen after they were restored below
         themed?.scene.dispose();
         this.transition = null;
         from.scene.renderTarget = this.post.target;

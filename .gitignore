@@ -7,3 +7,5 @@ dist/
 .DS_Store
 .playwright-mcp/
 *.log
+test-results/
+playwright-report/

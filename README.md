@@ -33,7 +33,7 @@ anything else is a 404) all return the app shell, which then shows the right vie
 | Endpoint | State |
 |---|---|
 | `GET /health` | live |
-| `GET /projects` | live, placeholder rows seeded in Postgres |
+| `GET /projects` | live, the 36 captured project entries seeded into Postgres |
 | `GET /world` | live, 58 items seeded from the captured `worldData` |
 | `POST /contact` | live, stores `{kind,name,email,message}` in `contact_messages` |
 | `/services/{analytics,newsletter,cms,auth,search}/*` | placeholders, return 501 |
@@ -41,6 +41,11 @@ anything else is a 404) all return the app shell, which then shows the right vie
 ## Refresh from a new capture
 
     python3 scripts/prepare.py [~/rea-work/unseen]     # re-links media/uploads too; uploads are never copied
+
+## Status and next steps
+
+See `docs/STATUS.md` (what was built, present state, future scope) and `CLAUDE.md` (rules and commands for working here).
+Tests: `cd three-app && npm test` (needs the stack running).
 
 ## Known gaps
 

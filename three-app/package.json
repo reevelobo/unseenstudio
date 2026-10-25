@@ -4,7 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "gsap": "3.12.5",
@@ -13,6 +16,9 @@
     "troika-three-text": "0.52.4"
   },
   "devDependencies": {
-    "vite": "6.3.5"
+    "@playwright/test": "^1.64.1",
+    "happy-dom": "^17.6.3",
+    "vite": "6.3.5",
+    "vitest": "^3.2.7"
   }
 }

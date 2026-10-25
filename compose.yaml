@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: unseen
+      POSTGRES_USER: unseen
+      POSTGRES_PASSWORD: unseen
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unseen -d unseen"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: .
+    environment:
+      ConnectionStrings__Postgres: Host=db;Database=unseen;Username=unseen;Password=unseen
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # ~1 GB of project and world media: mounted rather than baked into the image (see .dockerignore).
+      # .env sets UPLOADS_DIR; on macOS the source must be outside ~/Documents for the Podman VM to read it
+      - ${UPLOADS_DIR:-./media/uploads}:/app/wwwroot/wp-content/uploads:ro
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

@@ -1,0 +1,2 @@
+{ "name": "unseen-tools", "private": true, "type": "module",
+  "dependencies": { "acorn": "8.14.0", "prettier": "3.4.2" } }

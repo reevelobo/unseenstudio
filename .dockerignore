@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+# big or irrelevant to the web image; media/uploads is mounted by compose instead
+media/
+recovered/
+tools/
+three-app/node_modules/
+**/node_modules/
+.git/
+three-app/dist/

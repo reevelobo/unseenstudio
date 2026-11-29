@@ -2,6 +2,7 @@ bin/
 obj/
 node_modules/
 media/
+!docs/media/
 dist/
 .env
 .DS_Store

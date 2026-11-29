@@ -1,4 +1,4 @@
-// Captures the README screenshots and the frame sequences the GIFs are built from.
+// Records the frame sequences the README GIFs are built from.
 //
 //   cd three-app && node ../scripts/capture-readme-media.mjs <frames-dir> <docs/media dir>
 //   python3 scripts/make-gifs.py <frames-dir> <docs/media dir>
@@ -39,8 +39,6 @@ async function enter(route) {
   await page.locator(".js-loader").waitFor({ state: "hidden", timeout: 20_000 });
 }
 
-const still = (name) => page.screenshot({ path: path.join(mediaDir, `${name}.png`) });
-
 /** Records frames (jpeg, name carries the elapsed ms) while `action` runs. */
 async function record(name, action, { tailMs = 800 } = {}) {
   const dir = path.join(framesDir, name);
@@ -63,10 +61,9 @@ async function record(name, action, { tailMs = 800 } = {}) {
 const openProject = (slug, bg = "#000000") =>
   page.evaluate(({ slug, bg }) => window.dispatchEvent(new CustomEvent("project:open", { detail: { url: `/projects/${slug}/`, bgColor: bg } })), { slug, bg });
 
-// --- home: stills + scrolling through the rooms ---
+// --- home: scrolling through the rooms ---
 await enter("/");
 await sleep(5000);
-await still("home");
 await page.mouse.move(640, 400);
 await record("home-scroll", async () => {
   for (let i = 0; i < 6; i++) {
@@ -85,16 +82,14 @@ await record("menu", async () => {
   await sleep(600);
   await page.locator(".js-menu-toggle").click();
   await sleep(2600);
-  await still("menu");
   await page.locator(".js-menu-toggle").click();
   await sleep(1200);
 });
 
-// --- projects list: still, filter, scroll ---
+// --- projects list: filter, scroll ---
 await page.locator(".js-nav-item", { hasText: "Projects" }).first().click();
 await page.waitForURL("**/projects/", { timeout: 30_000 });
 await sleep(6000);
-await still("projects");
 await page.mouse.move(640, 450);
 await record("projects-scroll", async () => {
   for (let i = 0; i < 5; i++) {
@@ -113,14 +108,13 @@ await record("project-open", async () => {
   await openProject("organimo", "#000000");
   await page.waitForURL("**/projects/organimo/", { timeout: 30_000 });
   await sleep(6500);
-  await still("project");
   for (let i = 0; i < 4; i++) {
     await page.mouse.wheel(0, 500);
     await sleep(900);
   }
 });
 
-// --- world: still + drag around ---
+// --- world: drag around ---
 await page.goto(BASE + "/");
 await page.locator(".js-enter-no-audio-btn").click({ timeout: 60_000 }).catch(() => {});
 await page.locator(".js-loader").waitFor({ state: "hidden", timeout: 20_000 });
@@ -128,7 +122,6 @@ await sleep(3500);
 await page.locator(".js-world-btn").click();
 await page.waitForURL("**/world/", { timeout: 30_000 });
 await sleep(7000);
-await still("world");
 await page.mouse.move(500, 300);
 await record("world", async () => {
   for (let i = 0; i < 3; i++) {
@@ -145,7 +138,6 @@ await record("world", async () => {
 await page.locator(".js-nav-item", { hasText: "Contact" }).first().click();
 await page.waitForURL("**/contact/", { timeout: 30_000 });
 await sleep(6000);
-await still("contact");
 
 await browser.close();
 console.log(problems.length ? `HTTP problems:\n${problems.join("\n")}` : "no HTTP errors");
